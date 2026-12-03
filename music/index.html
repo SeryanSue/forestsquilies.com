@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#183B2D">
+  <meta name="description" content="Forest Music — A Little Forest 的混音与原创音乐分享空间。">
+  <title>Forest Music — A Little Forest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Forest Music 首页">
+      <span class="brand-mark">F</span>
+      <span class="brand-copy"><b>A LITTLE FOREST</b><small>INDEPENDENT MUSIC SPACE</small></span>
+    </a>
+    <div class="top-right">
+      <a class="back-link" href="../">&#8592; FOREST SQUILIES</a>
+      <span class="top-note">MUSIC LIBRARY <i></i></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">A LITTLE FOREST PRESENTS</p>
+      <h1>Forest <em>Music.</em></h1>
+      <p class="intro">这里收录我的混音、原创音乐和声音实验。<br>Listen · Discover · Download</p>
+      <a class="jump" href="#library">探索音乐 <span>↓</span></a>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    </section>
+
+    <section class="library" id="library">
+      <div class="section-head">
+        <div><p class="eyebrow dark">THE COLLECTION</p><h2>音乐库 <span> / MUSIC</span></h2></div>
+        <span class="track-count" id="track-count">0 TRACKS</span>
+      </div>
+      <div class="track-list" id="track-list"></div>
+      <div class="empty" id="empty-state">
+        <span class="empty-icon">♫</span>
+        <b>音乐正在整理中</b>
+        <p>新的混音和作品会陆续放在这里。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">A LITTLE FOREST</div>
+    <p>找到自己，倾听自己。</p>
+    <small>© <span id="year"></span> A LITTLE FOREST · FOREST MUSIC · <a class="footer-link" href="../">FOREST SQUILIES</a></small>
+  </footer>
+
+  <div class="player" id="player" hidden>
+    <div class="now-playing"><span class="playing-mark">♫</span><div><b id="now-title">—</b><small id="now-meta">FOREST MUSIC</small></div></div>
+    <audio id="audio" controls preload="none"></audio>
+    <a id="download-current" class="download-current" href="#" download aria-label="下载当前音频">↓</a>
+  </div>
+  <script src="tracks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

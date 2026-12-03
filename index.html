@@ -1,0 +1,391 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Forest Squilies</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#183B2D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Layout: a catalogue sheet. Flat forest green, hard left edge, big wordmark, one release listed like a record in an index. Film grain does all the atmosphere. */
+:root {
+  --forest: #183B2D;      /* theme colour, flat ground */
+  --deep: #10291F;        /* cover stock */
+  --bone: #E7ECDF;        /* ink */
+  --dim: rgba(231, 236, 223, .56);
+  --faint: rgba(231, 236, 223, .22);
+  --rule: rgba(231, 236, 223, .2);
+  --serif: "Instrument Serif", "Songti SC", "Noto Serif SC", Georgia, serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", monospace;
+  --intro: 3.9s;
+  color-scheme: dark;
+}
+html.skip { --intro: 0s; }
+* { box-sizing: border-box; }
+html { background: var(--forest); }
+body {
+  margin: 0; min-height: 100%; background: var(--forest); color: var(--bone);
+  font: 400 .8rem/1.7 var(--mono); letter-spacing: .04em;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+/* film grain over everything, including the intro */
+body::after {
+  content: ""; position: fixed; inset: -120px; z-index: 100; pointer-events: none;
+  opacity: .72; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='2.2' intercept='-.6'/><feFuncG type='linear' slope='2.2' intercept='-.6'/><feFuncB type='linear' slope='2.2' intercept='-.6'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 260px; animation: grain .9s steps(1) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 17% { transform: translate(-40px, 24px); } 33% { transform: translate(28px, -52px); }
+  50% { transform: translate(-64px, -18px); } 67% { transform: translate(52px, 40px); } 83% { transform: translate(-20px, 60px); } 100% { transform: translate(0, 0); }
+}
+a { color: inherit; }
+:focus-visible { outline: 1px solid var(--bone); outline-offset: 5px; }
+.label { font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; color: var(--dim); }
+
+.page { max-width: 1040px; margin: 0 auto;
+  padding-inline: max(22px, env(safe-area-inset-left, 0px)) max(22px, env(safe-area-inset-right, 0px));
+  padding-block: 26px 36px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--bone); }
+.brand svg { width: 30px; height: 23px; stroke: var(--bone); fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.toplink { text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 3px; }
+.toplink:hover { border-color: var(--bone); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: clamp(70px, 14vw, 150px) clamp(70px, 12vw, 130px); }
+.wordmark { width: clamp(250px, 46vw, 500px); height: auto; stroke: var(--bone); fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; display: block; }
+.about { max-width: 30em; }
+.about p { margin: 0; color: var(--dim); }
+.about .line { margin-bottom: 10px; font: italic 400 1.5rem/1.2 var(--serif); letter-spacing: .005em; color: var(--bone); }
+
+/* index */
+.index-head { display: flex; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.release { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 34px 10px; }
+.cover { position: relative; width: min(100%, 300px); aspect-ratio: 1; background: var(--deep); }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover .cat { position: absolute; left: 12px; bottom: 10px; font-size: .62rem; letter-spacing: .24em; color: var(--dim); }
+.info { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.cat-no { color: var(--dim); font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; }
+.title { margin: 0; font: 400 clamp(3rem, 11vw, 5.8rem)/.92 var(--serif); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.meta { margin: 0; color: var(--dim); }
+
+.scrub { position: relative; height: 30px; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; margin-top: 6px; }
+.scrub .track { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--faint); }
+.scrub .fill { position: absolute; left: 0; top: 50%; height: 1px; width: var(--p, 0%); background: var(--bone); }
+.scrub .thumb { position: absolute; top: 50%; left: var(--p, 0%); width: 7px; height: 7px; margin: -3px 0 0 -3px; background: var(--bone); }
+.times { display: flex; justify-content: space-between; color: var(--dim); font-variant-numeric: tabular-nums; margin-top: -4px; }
+.times b { font-weight: 400; color: var(--bone); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 6px; }
+.play { display: inline-flex; align-items: center; gap: 12px; padding: 15px 24px; min-width: 144px; justify-content: center; background: var(--bone); color: var(--forest); border: 1px solid var(--bone); border-radius: 0; font: 400 .72rem/1 var(--mono); letter-spacing: .26em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s; }
+.play:hover { background: transparent; color: var(--bone); }
+.play svg { width: 11px; height: 11px; fill: currentColor; flex: none; }
+.play .i-pause, .play .t-pause { display: none; }
+.is-playing .play .i-pause { display: block; }
+.is-playing .play .t-pause { display: inline; }
+.is-playing .play .i-play, .is-playing .play .t-play { display: none; }
+.dl { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; background: none; border: 0; border-bottom: 1px solid var(--rule); color: var(--bone); font: 400 .72rem/1 var(--mono); letter-spacing: .26em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: border-color .25s; }
+.dl:hover { border-color: var(--bone); }
+.dl svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.3; stroke-linecap: square; }
+.note { margin: 0; min-height: 1.7em; color: var(--dim); }
+
+.tracks { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.tracks button { width: 100%; display: grid; grid-template-columns: 3em 1fr auto; gap: 12px; align-items: baseline; text-align: left; padding: 14px 0; background: none; border: 0; border-bottom: 1px solid var(--rule); color: var(--dim); font: inherit; cursor: pointer; }
+.tracks button[aria-current="true"] { color: var(--bone); }
+.tracks .t { font: 400 1.4rem/1.2 var(--serif); }
+
+footer { margin-top: clamp(70px, 12vw, 130px); padding-top: 14px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (min-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 260px; align-items: end; gap: 48px; }
+  .release { grid-template-columns: 300px minmax(0, 1fr); gap: 56px; }
+  .info { justify-content: flex-end; }
+}
+
+/* intro: the wordmark draws itself on the theme colour */
+.intro { position: fixed; inset: 0; z-index: 50; background: var(--forest); display: grid; place-items: center; cursor: pointer; animation: introOut 1.1s ease 3.6s forwards; }
+.intro svg { width: clamp(250px, 46vw, 460px); height: auto; stroke: var(--bone); fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.intro .dr { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw var(--du) cubic-bezier(.45, .1, .3, 1) var(--dl) forwards; }
+.intro .skiphint { position: absolute; left: 0; right: 0; bottom: max(28px, env(safe-area-inset-bottom, 0px)); text-align: center; opacity: 0; animation: hint .8s ease 1s forwards; }
+html.skip .intro { animation: introOut .6s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes hint { to { opacity: .8; } }
+@keyframes introOut { to { opacity: 0; visibility: hidden; } }
+.rise { animation: rise 1.3s cubic-bezier(.2, .7, .2, 1) calc(var(--d, 0s) + var(--intro)) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .rise { animation: none; }
+  body::after { animation: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <svg viewBox="82 72 434 298" role="img">
+<path class="dr" style="--dl:0.0s;--du:0.349s" pathLength="1" stroke-width="21" d="M 35.00195 181.99926 C 59.995717 148.004586 119.998483 136.000094 200.002171 136.000094 L 499.996307 136.000094 C 545.000843 136.000094 574.997302 119.997386 594.998225 97.997357 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path class="dr" style="--dl:0.251s;--du:0.307s" pathLength="1" stroke-width="21" d="M 400.001544 249.998456 L 147.995835 249.998456 C 121.337786 249.998456 108.003838 263.332404 108.003838 290.0003 L 108.003838 484.99698 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path class="dr" style="--dl:0.472s;--du:0.418s" pathLength="1" stroke-width="21" d="M 174.998557 401.999555 L 209.997708 401.999555 C 251.417639 401.999555 284.998704 435.580621 284.998704 477.000551 C 284.998704 518.420481 251.417639 552.001547 209.997708 552.001547 L 189.996786 552.001547 C 119.998483 552.001547 50.00018 572.002469 50.00018 649.997202 C 50.00018 715.00266 110.002946 770.002734 200.002171 770.002734 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path class="dr" style="--dl:0.773s;--du:0.242s" pathLength="1" stroke-width="21" d="M 359.00261 322.000386 L 391.002607 322.001009 C 420.823548 321.995906 444.998325 346.180594 445.003427 376.001536 C 444.998695 405.821962 420.823842 429.997254 391.0029 430.002356 L 359.002903 430.001734 C 329.172642 429.996486 304.997351 405.821633 305.002083 376.001207 C 304.99698 346.180265 329.172349 321.995139 359.00261 322.000386 Z M 359.00261 322.000386 " transform="matrix(0.396118, -0.0207597, 0.0207597, 0.396118, 68.33462, 48.223)"/>
+<path class="dr" style="--dl:0.947s;--du:0.104s" pathLength="1" stroke-width="21" d="M 499.996307 321.995867 C 499.001677 390.00491 502.999892 440.002292 499.996307 495.002365 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path class="dr" style="--dl:1.022s;--du:0.127s" pathLength="1" stroke-width="21" d="M 499.996307 405.00314 C 497.997199 352.002174 524.999921 317.997652 570.004458 321.995867 C 605.00361 326.003929 627.998269 328.003037 655.000991 315.998544 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path class="dr" style="--dl:1.113s;--du:0.26s" pathLength="1" stroke-width="21" d="M 725.000368 377.997378 L 831.001783 377.99876 C 831.004789 339.999405 808.004131 322.002358 778.002285 321.997177 C 742.99778 321.999165 725.000733 344.999822 725.000368 377.997378 C 724.995757 414.998163 748.001408 430.00036 780.998963 430.000725 C 807.996149 430.000053 825.00076 418.004028 834.998516 399.997535 " transform="matrix(0.395152, -0.0345713, 0.0345713, 0.395152, 53.00538, 67.6978)"/>
+<path class="dr" style="--dl:1.3s;--du:0.196s" pathLength="1" stroke-width="21" d="M 950.003659 345.99802 C 936.003306 331.004337 917.998934 321.996582 901.996877 322.000034 C 878.995375 321.999342 867.998348 334.002515 868.000498 348.997733 C 867.997888 369.99538 888.998682 373.995876 910.996492 377.995758 C 934.001828 382.004161 953.99893 390.003846 954.002997 407.002919 C 953.995323 421.998824 937.99956 429.998049 911.000171 430.000504 C 887.998669 429.999811 871.999454 421.996979 861.997603 407.997164 " transform="matrix(0.395695, 0.0276697, -0.0276697, 0.395695, 78.4939, 15.3899)"/>
+<path class="dr" style="--dl:1.441s;--du:0.47s" pathLength="1" stroke-width="21" d="M 1070.003298 178.001045 C 1063.996128 249.998456 1055.999698 299.995837 1055.999698 341.996789 C 1055.999698 394.997755 1114.997987 405.00314 1114.997987 462.002321 C 1114.997987 511.999702 1070.003298 521.99524 1030.001454 548.003332 C 1074.996143 552.996176 1121.999787 570.003361 1121.999787 621.99985 C 1121.999787 671.997231 1081.997943 695.001738 1019.996069 695.001738 C 989.99961 695.001738 964.995995 695.001738 938.997751 695.996368 " transform="matrix(0.396661, 0, 0, 0.396661, 62.4499, 40.2337)"/>
+<path class="dr" style="--dl:1.78s;--du:0.1s" pathLength="1" stroke-width="21" d="M 999.995147 343.001266 C 1039.996991 339.997681 1085.001528 332.001252 1121.999787 326.003929 " transform="matrix(0.396661, 0, 0, 0.396661, 62.4499, 40.2337)"/>
+<path class="dr" style="--dl:1.852s;--du:0.242s" pathLength="1" stroke-width="21" d="M 309.004038 589.997922 L 340.999607 590.003948 C 370.826883 589.997008 394.995084 614.171889 395.002024 643.999165 C 394.999122 673.826784 370.824584 698.004827 340.996965 698.001925 L 309.001396 697.995899 C 279.17412 698.002839 254.996077 673.828301 254.998979 644.000682 C 255.001881 614.173062 279.176762 590.004861 309.004038 589.997922 Z M 309.004038 589.997922 " transform="matrix(0.39642, 0.0138433, -0.0138433, 0.39642, 84.93, 35.8902)"/>
+<path class="dr" style="--dl:2.026s;--du:0.135s" pathLength="1" stroke-width="21" d="M 396.997959 590.004283 C 398.002437 680.003509 394.004222 759.997349 391.995267 814.997423 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path class="dr" style="--dl:2.123s;--du:0.183s" pathLength="1" stroke-width="21" d="M 444.995051 590.003129 L 444.998668 650.003175 C 444.998288 685.003936 463.000694 697.99914 485.004285 697.998924 C 508.002931 698.003895 525.001631 684.999228 525.004571 655.004298 M 524.998393 589.998421 L 525.001035 697.996398 " transform="matrix(0.39642, -0.0138433, 0.0138433, 0.39642, 67.13851, 47.1033)"/>
+<path class="dr" style="--dl:2.255s;--du:0.1s" pathLength="1" stroke-width="21" d="M 585.002687 590.004283 L 581.004473 697.995475 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path class="dr" style="--dl:2.327s;--du:0.1s" pathLength="1" stroke-width="21" d="M 579.999995 550.002439 L 592.004487 550.002439 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path class="dr" style="--dl:2.399s;--du:0.137s" pathLength="1" stroke-width="21" d="M 646.000083 469.998751 C 640.997391 559.997976 642.996498 640.001665 640.002761 697.995475 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path class="dr" style="--dl:2.497s;--du:0.1s" pathLength="1" stroke-width="21" d="M 702.004635 590.004283 L 697.996572 697.995475 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path class="dr" style="--dl:2.569s;--du:0.1s" pathLength="1" stroke-width="21" d="M 697.001942 550.002439 L 708.996587 550.002439 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path class="dr" style="--dl:2.642s;--du:0.258s" pathLength="1" stroke-width="21" d="M 744.996325 643.996712 L 850.996151 644.003288 C 850.996351 605.997695 827.999777 590.004728 798.001302 589.999069 C 763.003424 589.999022 744.999101 613.002393 744.996325 643.996712 C 745.00256 680.996111 768.003049 698.004591 800.998889 698.001085 C 827.998968 697.996241 845.002403 686.001266 854.995388 668.003272 " transform="matrix(0.396118, 0.0207597, -0.0207597, 0.396118, 89.73941, 24.0176)"/>
+  </svg>
+  <div class="skiphint label">tap to enter</div>
+</div>
+
+<div class="page">
+  <header class="top rise">
+    <a class="brand" href="#top" aria-label="Forest Squilies">
+      <svg viewBox="88 80 427 332" aria-hidden="true">
+<path stroke-width="56" d="M 519.996727 400.004119 C 555.000016 354.99581 630.004345 340.002559 740.002444 340.002559 L 1259.996917 340.002559 C 1359.999515 340.002559 1429.996574 329.99754 1500.003153 300.00152 " transform="matrix(0.410341, 0, 0, 0.410341, -112.5478, -30.4818)"/>
+<path stroke-width="56" d="M 1500.003153 539.998237 L 760.002963 539.998237 C 649.995345 539.998237 579.998286 564.996507 579.998286 649.996335 L 579.998286 810.000493 " transform="matrix(0.410341, 0, 0, 0.410341, -112.5478, -30.4818)"/>
+<path stroke-width="56" d="M 740.002444 745.001184 C 769.998463 734.996164 809.999503 734.996164 850.000542 734.996164 L 1290.002456 734.996164 C 1420.001074 734.996164 1500.003153 774.997204 1500.003153 839.996513 C 1500.003153 904.995822 1420.001074 944.996861 1290.002456 944.996861 L 850.000542 944.996861 C 709.996904 944.996861 599.998806 984.997901 519.996727 1049.99721 " transform="matrix(0.410341, 0, 0, 0.410341, -112.5478, -30.4818)"/>
+      </svg>
+      <span class="label" style="color:var(--bone)">Forest Squilies</span>
+    </a>
+    <nav class="top-nav" aria-label="Site">
+      <a class="label toplink" href="music/">Forest Music &#8599;</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <svg class="wordmark rise" style="--d:.1s" viewBox="82 72 434 298" role="img" aria-label="Forest Squilies">
+<path pathLength="1" stroke-width="21" d="M 35.00195 181.99926 C 59.995717 148.004586 119.998483 136.000094 200.002171 136.000094 L 499.996307 136.000094 C 545.000843 136.000094 574.997302 119.997386 594.998225 97.997357 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 400.001544 249.998456 L 147.995835 249.998456 C 121.337786 249.998456 108.003838 263.332404 108.003838 290.0003 L 108.003838 484.99698 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 174.998557 401.999555 L 209.997708 401.999555 C 251.417639 401.999555 284.998704 435.580621 284.998704 477.000551 C 284.998704 518.420481 251.417639 552.001547 209.997708 552.001547 L 189.996786 552.001547 C 119.998483 552.001547 50.00018 572.002469 50.00018 649.997202 C 50.00018 715.00266 110.002946 770.002734 200.002171 770.002734 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 359.00261 322.000386 L 391.002607 322.001009 C 420.823548 321.995906 444.998325 346.180594 445.003427 376.001536 C 444.998695 405.821962 420.823842 429.997254 391.0029 430.002356 L 359.002903 430.001734 C 329.172642 429.996486 304.997351 405.821633 305.002083 376.001207 C 304.99698 346.180265 329.172349 321.995139 359.00261 322.000386 Z M 359.00261 322.000386 " transform="matrix(0.396118, -0.0207597, 0.0207597, 0.396118, 68.33462, 48.223)"/>
+<path pathLength="1" stroke-width="21" d="M 499.996307 321.995867 C 499.001677 390.00491 502.999892 440.002292 499.996307 495.002365 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 499.996307 405.00314 C 497.997199 352.002174 524.999921 317.997652 570.004458 321.995867 C 605.00361 326.003929 627.998269 328.003037 655.000991 315.998544 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 725.000368 377.997378 L 831.001783 377.99876 C 831.004789 339.999405 808.004131 322.002358 778.002285 321.997177 C 742.99778 321.999165 725.000733 344.999822 725.000368 377.997378 C 724.995757 414.998163 748.001408 430.00036 780.998963 430.000725 C 807.996149 430.000053 825.00076 418.004028 834.998516 399.997535 " transform="matrix(0.395152, -0.0345713, 0.0345713, 0.395152, 53.00538, 67.6978)"/>
+<path pathLength="1" stroke-width="21" d="M 950.003659 345.99802 C 936.003306 331.004337 917.998934 321.996582 901.996877 322.000034 C 878.995375 321.999342 867.998348 334.002515 868.000498 348.997733 C 867.997888 369.99538 888.998682 373.995876 910.996492 377.995758 C 934.001828 382.004161 953.99893 390.003846 954.002997 407.002919 C 953.995323 421.998824 937.99956 429.998049 911.000171 430.000504 C 887.998669 429.999811 871.999454 421.996979 861.997603 407.997164 " transform="matrix(0.395695, 0.0276697, -0.0276697, 0.395695, 78.4939, 15.3899)"/>
+<path pathLength="1" stroke-width="21" d="M 1070.003298 178.001045 C 1063.996128 249.998456 1055.999698 299.995837 1055.999698 341.996789 C 1055.999698 394.997755 1114.997987 405.00314 1114.997987 462.002321 C 1114.997987 511.999702 1070.003298 521.99524 1030.001454 548.003332 C 1074.996143 552.996176 1121.999787 570.003361 1121.999787 621.99985 C 1121.999787 671.997231 1081.997943 695.001738 1019.996069 695.001738 C 989.99961 695.001738 964.995995 695.001738 938.997751 695.996368 " transform="matrix(0.396661, 0, 0, 0.396661, 62.4499, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 999.995147 343.001266 C 1039.996991 339.997681 1085.001528 332.001252 1121.999787 326.003929 " transform="matrix(0.396661, 0, 0, 0.396661, 62.4499, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 309.004038 589.997922 L 340.999607 590.003948 C 370.826883 589.997008 394.995084 614.171889 395.002024 643.999165 C 394.999122 673.826784 370.824584 698.004827 340.996965 698.001925 L 309.001396 697.995899 C 279.17412 698.002839 254.996077 673.828301 254.998979 644.000682 C 255.001881 614.173062 279.176762 590.004861 309.004038 589.997922 Z M 309.004038 589.997922 " transform="matrix(0.39642, 0.0138433, -0.0138433, 0.39642, 84.93, 35.8902)"/>
+<path pathLength="1" stroke-width="21" d="M 396.997959 590.004283 C 398.002437 680.003509 394.004222 759.997349 391.995267 814.997423 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 444.995051 590.003129 L 444.998668 650.003175 C 444.998288 685.003936 463.000694 697.99914 485.004285 697.998924 C 508.002931 698.003895 525.001631 684.999228 525.004571 655.004298 M 524.998393 589.998421 L 525.001035 697.996398 " transform="matrix(0.39642, -0.0138433, 0.0138433, 0.39642, 67.13851, 47.1033)"/>
+<path pathLength="1" stroke-width="21" d="M 585.002687 590.004283 L 581.004473 697.995475 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 579.999995 550.002439 L 592.004487 550.002439 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 646.000083 469.998751 C 640.997391 559.997976 642.996498 640.001665 640.002761 697.995475 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 702.004635 590.004283 L 697.996572 697.995475 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 697.001942 550.002439 L 708.996587 550.002439 " transform="matrix(0.396661, 0, 0, 0.396661, 75.93639, 40.2337)"/>
+<path pathLength="1" stroke-width="21" d="M 744.996325 643.996712 L 850.996151 644.003288 C 850.996351 605.997695 827.999777 590.004728 798.001302 589.999069 C 763.003424 589.999022 744.999101 613.002393 744.996325 643.996712 C 745.00256 680.996111 768.003049 698.004591 800.998889 698.001085 C 827.998968 697.996241 845.002403 686.001266 854.995388 668.003272 " transform="matrix(0.396118, 0.0207597, -0.0207597, 0.396118, 89.73941, 24.0176)"/>
+      </svg>
+      <div class="about rise" style="--d:.5s">
+        <p class="line">A little forest, for small sounds.</p>
+        <p>An independent label. Songs are added slowly, one at a time.</p>
+      </div>
+    </section>
+
+    <section id="releases" class="rise" style="--d:.8s" aria-labelledby="rl">
+      <div class="index-head label"><span id="rl">Releases</span><span id="count">(01)</span></div>
+
+      <article class="release" id="card">
+        <div class="cover" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <svg x="40" y="50" width="120" height="93" viewBox="88 80 427 332" fill="none" stroke="#E7ECDF" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="56" d="M 519.996727 400.004119 C 555.000016 354.99581 630.004345 340.002559 740.002444 340.002559 L 1259.996917 340.002559 C 1359.999515 340.002559 1429.996574 329.99754 1500.003153 300.00152 " transform="matrix(0.410341, 0, 0, 0.410341, -112.5478, -30.4818)"/>
+<path stroke-width="56" d="M 1500.003153 539.998237 L 760.002963 539.998237 C 649.995345 539.998237 579.998286 564.996507 579.998286 649.996335 L 579.998286 810.000493 " transform="matrix(0.410341, 0, 0, 0.410341, -112.5478, -30.4818)"/>
+<path stroke-width="56" d="M 740.002444 745.001184 C 769.998463 734.996164 809.999503 734.996164 850.000542 734.996164 L 1290.002456 734.996164 C 1420.001074 734.996164 1500.003153 774.997204 1500.003153 839.996513 C 1500.003153 904.995822 1420.001074 944.996861 1290.002456 944.996861 L 850.000542 944.996861 C 709.996904 944.996861 599.998806 984.997901 519.996727 1049.99721 " transform="matrix(0.410341, 0, 0, 0.410341, -112.5478, -30.4818)"/>
+            </svg>
+          </svg>
+          <span class="cat" id="cover-cat">FS&#8212;001</span>
+        </div>
+
+        <div class="info">
+          <div>
+            <div class="cat-no" id="t-cat">FS&#8212;001</div>
+            <h2 class="title" id="t-title" style="margin-top:14px">Untitled</h2>
+          </div>
+          <p class="meta" id="t-meta"></p>
+
+          <div>
+            <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="track"></div><div class="fill"></div><div class="thumb"></div>
+            </div>
+            <div class="times"><b id="cur">0:00</b><span id="dur">0:00</span></div>
+          </div>
+
+          <div class="actions">
+            <button class="play" id="play" type="button" aria-label="Play">
+              <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 .8v10.400L11 6z"/></svg>
+              <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.500" y=".8" width="3.200" height="10.400"/><rect x="7.300" y=".8" width="3.200" height="10.400"/></svg>
+              <span class="t-play">Play</span><span class="t-pause">Pause</span>
+            </button>
+            <a class="dl" id="dl" href="audio/untitled.mp4" download>
+              <span id="dlText">Download</span>
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7.500M2.800 5.600 6 8.800l3.200-3.200M1.500 11h9"/></svg>
+            </a>
+          </div>
+          <p class="note" id="note" role="status"></p>
+        </div>
+      </article>
+      <ul class="tracks" id="tracks" hidden></ul>
+    </section>
+  </main>
+
+  <footer class="rise label" style="--d:1.1s">
+    <span>&copy; 2026 Forest Squilies</span>
+    <span lang="zh">一片小森林</span>
+    <a class="toplink" href="music/">Forest Music &#8599;</a>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* ---- release data: add more objects here to add more songs ---- */
+  var TRACKS = [
+    { title: "Untitled", artist: "Forest Squilies", date: "2026.12.01", src: "audio/untitled.mp4", file: "Forest Squilies - Untitled", dur: 197.6 }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var card = $("card"), playBtn = $("play"), scrub = $("scrub");
+  var curEl = $("cur"), durEl = $("dur"), dl = $("dl"), dlText = $("dlText"), note = $("note");
+  var idx = 0, blobCache = {}, blobTried = false, dlCap = null, noteTimer = 0;
+
+  function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function say(msg, ms) { note.textContent = msg; clearTimeout(noteTimer); if (msg) noteTimer = setTimeout(function () { note.textContent = ""; }, ms || 4000); }
+  function cat(i) { return "FS—" + String(i + 1).padStart(3, "0"); }
+
+  /* ---- intro skip ---- */
+  var intro = $("intro");
+  function skipIntro() { root.classList.add("skip"); }
+  intro.addEventListener("click", skipIntro);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Enter") skipIntro(); });
+  setTimeout(function () { intro.style.pointerEvents = "none"; }, 4400);
+
+  /* ---- audio ---- */
+  var audio = new Audio();
+  audio.preload = "metadata";
+
+  function setProgress(f) {
+    f = Math.min(1, Math.max(0, f || 0));
+    scrub.style.setProperty("--p", (f * 100).toFixed(2) + "%");
+    scrub.setAttribute("aria-valuenow", String(Math.round(f * 100)));
+  }
+  function total() { return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : TRACKS[idx].dur; }
+
+  function load(i, autoplay) {
+    idx = i; var t = TRACKS[i]; blobTried = false;
+    $("t-title").textContent = t.title;
+    $("t-cat").textContent = cat(i); $("cover-cat").textContent = cat(i);
+    $("t-meta").textContent = t.artist + "  /  " + t.date;
+    durEl.textContent = fmt(t.dur); curEl.textContent = "0:00"; setProgress(0);
+    dl.setAttribute("href", t.src);
+    audio.src = t.src;
+    document.title = t.title + " — Forest Squilies";
+    document.querySelectorAll("#tracks button").forEach(function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); });
+    if ("mediaSession" in navigator) {
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, album: "Forest Squilies" }); } catch (e) {}
+    }
+    if (autoplay) audio.play().catch(function () {});
+  }
+  var raf = 0;
+  function tick() { setProgress(audio.currentTime / total()); curEl.textContent = fmt(audio.currentTime); raf = requestAnimationFrame(tick); }
+  audio.addEventListener("play", function () { card.classList.add("is-playing"); playBtn.setAttribute("aria-label", "Pause"); cancelAnimationFrame(raf); tick(); });
+  audio.addEventListener("pause", function () { card.classList.remove("is-playing"); playBtn.setAttribute("aria-label", "Play"); cancelAnimationFrame(raf); setProgress(audio.currentTime / total()); });
+  audio.addEventListener("ended", function () {
+    if (TRACKS.length > 1 && idx < TRACKS.length - 1) { load(idx + 1, true); }
+    else { audio.currentTime = 0; setProgress(0); curEl.textContent = "0:00"; }
+  });
+  audio.addEventListener("loadedmetadata", function () { if (isFinite(audio.duration)) durEl.textContent = fmt(audio.duration); });
+  audio.addEventListener("error", function () {
+    if (blobTried) { say("This file could not be played in this browser."); return; }
+    blobTried = true;
+    getBlob(idx).then(function (b) {
+      var keep = audio.currentTime || 0, was = !audio.paused;
+      audio.src = URL.createObjectURL(b); audio.currentTime = keep; if (was) audio.play().catch(function () {});
+    }).catch(function () { say("This file could not be loaded. Please try again."); });
+  });
+  function getBlob(i) {
+    var t = TRACKS[i];
+    if (blobCache[t.src]) return Promise.resolve(blobCache[t.src]);
+    return fetch(t.src).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.blob(); }).then(function (b) { blobCache[t.src] = b; return b; });
+  }
+  playBtn.addEventListener("click", function () {
+    if (audio.paused) audio.play().catch(function () { say("Playback was blocked. Tap play again."); }); else audio.pause();
+  });
+  if ("mediaSession" in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler("play", function () { audio.play(); });
+      navigator.mediaSession.setActionHandler("pause", function () { audio.pause(); });
+    } catch (e) {}
+  }
+
+  /* ---- seeking ---- */
+  var dragging = false;
+  function seekFromEvent(e) {
+    var r = scrub.getBoundingClientRect();
+    var f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    audio.currentTime = f * total(); setProgress(f); curEl.textContent = fmt(audio.currentTime);
+  }
+  scrub.addEventListener("pointerdown", function (e) { dragging = true; try { scrub.setPointerCapture(e.pointerId); } catch (x) {} seekFromEvent(e); });
+  scrub.addEventListener("pointermove", function (e) { if (dragging) seekFromEvent(e); });
+  scrub.addEventListener("pointerup", function () { dragging = false; });
+  scrub.addEventListener("pointercancel", function () { dragging = false; });
+  scrub.addEventListener("keydown", function (e) {
+    var step = e.key === "ArrowRight" ? 5 : e.key === "ArrowLeft" ? -5 : 0;
+    if (!step) return; e.preventDefault();
+    audio.currentTime = Math.min(total(), Math.max(0, audio.currentTime + step));
+    setProgress(audio.currentTime / total());
+  });
+
+  /* ---- download (the viewer frame blocks plain download links, so go through the downloads capability) ---- */
+  if (window.claude && window.claude.use) {
+    window.claude.use("downloads").then(function (c) { dlCap = c; }).catch(function () {});
+  }
+  var busy = false;
+  dl.addEventListener("click", function (e) {
+    if (!dlCap) return; /* no capability: let the browser handle the link */
+    e.preventDefault(); if (busy) return; busy = true;
+    var t = TRACKS[idx], label = dlText.textContent;
+    dlText.textContent = "Preparing";
+    getBlob(idx).then(function (b) {
+      if (window.JSZip) {
+        var z = new JSZip(); z.file(t.file + ".m4a", b, { compression: "STORE" });
+        return z.generateAsync({ type: "blob" }).then(function (zb) { return dlCap.save({ filename: t.file + ".zip", data: zb }); });
+      }
+      return dlCap.save({ filename: t.file + ".mp4", data: b });
+    }).then(function () { say("Saved. Unzip to get the .m4a audio file.", 6000); })
+      .catch(function (err) { if (!err || err.code !== "declined") say("Download isn’t available here. Please open this page in your browser."); })
+      .then(function () { busy = false; dlText.textContent = label; });
+  });
+
+  /* ---- track list (only when there is more than one song) ---- */
+  $("count").textContent = "(" + String(TRACKS.length).padStart(2, "0") + ")";
+  if (TRACKS.length > 1) {
+    var ul = $("tracks"); ul.hidden = false;
+    TRACKS.forEach(function (t, i) {
+      var li = document.createElement("li"), b = document.createElement("button"); b.type = "button";
+      [["n", String(i + 1).padStart(2, "0")], ["t", t.title], ["d", fmt(t.dur)]].forEach(function (p) {
+        var s = document.createElement("span"); s.className = p[0]; s.textContent = p[1]; b.appendChild(s);
+      });
+      b.addEventListener("click", function () { load(i, true); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  load(0, false);
+})();
+</script>
+
+</body></html>
